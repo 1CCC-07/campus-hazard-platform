@@ -1,0 +1,39 @@
+/* 阈值权限与单点编辑，沿用工作台浅 / 深色令牌。 */
+.sa-note { font-size: 13px; color: var(--text3); }
+.sa-authorized { color: var(--ok); }
+#sensor-access-dialog[aria-busy=true] { cursor: progress; }
+#sensor-access-dialog .sen-inline-error { margin-top: 12px; }
+#sensor-access-dialog.sa-grants { width: min(560px, 100%); }
+.sa-grants .input { margin: 12px 0; }
+.sa-summary { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; }
+.sa-summary span { color: var(--ok); }
+.sa-accounts { list-style: none; margin: 6px 0 0; padding: 0; max-height: 46vh; overflow: auto; overscroll-behavior: contain; }
+.sa-accounts li { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 12px; align-items: center; padding: 11px 4px; border-top: 1px solid var(--line); }
+.sa-accounts small { display: block; margin-top: 2px; }
+.sa-accounts span { font-size: 12px; }
+#sensor-delegations span, .sa-record-status { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 6px; font-size: 12px; background: var(--bg); color: var(--text3); }
+#sensor-delegations span, .sa-record-status[data-state=pending] { background: var(--warn-soft); color: var(--warn); }
+.sa-record-status[data-state=approved] { background: var(--ok-soft); color: var(--ok); }
+#sensor-access-dialog.sa-delegations { width: min(630px, 100%); }
+.sa-requests { overflow: auto; max-height: 48vh; overscroll-behavior: contain; }
+.sa-requests section + section { margin-top: 12px; }
+.sa-requests ul { list-style: none; margin: 5px 0 0; padding: 0; }
+.sa-requests li { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding: 10px 4px; }
+.sa-requests li > div:first-child { flex: 1 1 180px; min-width: 0; }
+.sa-detail { display: block; margin-top: 2px; }
+.sa-row-actions { display: flex; gap: 8px; margin-left: auto; }
+.sa-point { font-size: 15px; margin-bottom: 16px; }
+.sa-point p { color: var(--text3); font-size: 13px; margin-top: 4px; }
+#sensor-threshold { margin-top: 5px; font-size: 16px; font-weight: 600; }
+#sa-preview, #sa-clear-prompt { background: var(--bg); border-radius: 8px; padding: 12px; margin: 12px 0 8px; font-size: 13px; }
+#sa-preview div + div { margin-top: 6px; }
+#sa-preview b { margin-right: 10px; color: var(--warn); }
+#sa-preview div + div b { color: var(--high); }
+#sa-clear-prompt { background: var(--high-soft); color: var(--high); }
+.sa-buttons:not([hidden]) { display: flex; flex: 1; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+#threshold-clear { margin-right: auto; }
+@media (max-width: 480px) {
+  .sa-accounts li { gap: 8px; }
+  .sa-buttons .btn { padding: 8px 10px; }
+  .sa-note { flex-basis: 100%; }
+}

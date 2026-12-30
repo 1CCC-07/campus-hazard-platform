@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>校园安全工作台</title>
+  <meta name="color-scheme" content="light dark" />
+  <template id="app-icon"><svg viewBox="0 0 24 24"><path fill="#315EED" d="M12 1 2 5v6q0 8 10 12 10-4 10-12V5Z"/><path fill="none" stroke="white" stroke-width="2" d="m7 12 3 3 7-7"/></svg></template>
+  <script>
+    (function () {
+      const icon = document.getElementById('app-icon').content.querySelector('svg');
+      const link = document.createElement('link');
+      link.rel = 'icon';
+      icon.setAttribute('xmlns', icon.namespaceURI);
+      link.href = URL.createObjectURL(new Blob([icon.outerHTML], { type: 'image/svg+xml' }));
+      document.head.appendChild(link);
+      const root = document.documentElement;
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      const key = 'ch_theme';
+      let mode = 'system';
+      function apply(value) {
+        mode = ['dark', 'light'].includes(value) ? value : 'system';
+        root.dataset.mode = mode;
+        const dark = mode === 'dark' || (mode === 'system' && system.matches);
+        root.dataset.theme = dark ? 'dark' : 'light';
+        root.style.colorScheme = root.dataset.theme;
+        root.style.backgroundColor = dark ? '#101113' : '#F7F8FA';
+        // Tauri: null clears the native window override and restores OS tracking.
+        window.__TAURI_INTERNALS__?.invoke?.('plugin:window|set_theme', {
+          value: mode === 'system' ? null : mode
+        }).catch(() => {});
+        document.querySelectorAll('[data-mode-choice]').forEach(button => {
+          button.setAttribute('aria-pressed', button.dataset.modeChoice === mode);
+        });
+      }
+      try { mode = localStorage.getItem(key); } catch (_) {}
+      apply(mode);
+      system.addEventListener('change', () => apply(mode));
+      window.addEventListener('storage', e => { if (e.key === key || !e.key) apply(e.newValue); });
+      document.addEventListener('click', e => {
+        const button = e.target.closest('[data-mode-choice]');
+        if (!button) return;
+        apply(button.dataset.modeChoice);
+        try { localStorage.setItem(key, mode); } catch (_) {}
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="org.css" />
+  <link rel="stylesheet" href="sensors.css" />
+  <link rel="stylesheet" href="sensor-access.css" />
+  <link rel="stylesheet" href="ai-settings.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <div id="toast" class="toast hidden"></div>
+  <div id="modal-root"></div>
+  <script src="dict.js"></script>
+  <script src="api.js"></script>
+  <script src="perm.js"></script>
+  <script src="assistant.js"></script>
+  <script src="admin.js"></script>
+  <script src="org.js"></script>
+  <script src="sensor-access.js"></script>
+  <script src="sensors.js"></script>
+  <script src="ai-settings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

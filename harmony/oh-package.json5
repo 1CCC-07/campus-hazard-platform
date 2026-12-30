@@ -1,0 +1,8 @@
+{
+  "modelVersion": "26.0.1",
+  "name": "campus-hazard",
+  "version": "0.1.0",
+  "description": "校园隐患随手拍 · HarmonyOS 客户端",
+  "dependencies": {},
+  "devDependencies": {}
+}

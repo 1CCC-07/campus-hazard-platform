@@ -1,0 +1,108 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#0D0E10"
+    },
+    {
+      "name": "bg",
+      "value": "#0D0E10"
+    },
+    {
+      "name": "card",
+      "value": "#1A1C20"
+    },
+    {
+      "name": "text",
+      "value": "#F4F5F7"
+    },
+    {
+      "name": "text2",
+      "value": "#CED3DA"
+    },
+    {
+      "name": "text3",
+      "value": "#A3A9B3"
+    },
+    {
+      "name": "primary",
+      "value": "#829FFF"
+    },
+    {
+      "name": "primary_soft",
+      "value": "#1F2C4D"
+    },
+    {
+      "name": "primary_deep",
+      "value": "#5B7CF5"
+    },
+    {
+      "name": "line",
+      "value": "#333741"
+    },
+    {
+      "name": "fill",
+      "value": "#24272D"
+    },
+    {
+      "name": "high",
+      "value": "#FF939B"
+    },
+    {
+      "name": "high_soft",
+      "value": "#402529"
+    },
+    {
+      "name": "medium",
+      "value": "#FFC174"
+    },
+    {
+      "name": "medium_soft",
+      "value": "#392D20"
+    },
+    {
+      "name": "low",
+      "value": "#75D5AB"
+    },
+    {
+      "name": "low_soft",
+      "value": "#18372E"
+    },
+    {
+      "name": "scrim",
+      "value": "#A6000000"
+    },
+    {
+      "name": "photo_mask",
+      "value": "#B3000000"
+    },
+    {
+      "name": "photo_text",
+      "value": "#FFFFFFFF"
+    },
+    {
+      "name": "preview",
+      "value": "#F5101113"
+    },
+    {
+      "name": "shadow",
+      "value": "#40000000"
+    },
+    {
+      "name": "shadow_strong",
+      "value": "#73000000"
+    },
+    {
+      "name": "shadow_primary",
+      "value": "#805B7CF5"
+    },
+    {
+      "name": "tabbar_bg",
+      "value": "#F21A1C20"
+    },
+    {
+      "name": "tabbar_stroke",
+      "value": "#24FFFFFF"
+    }
+  ]
+}

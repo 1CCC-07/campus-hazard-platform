@@ -1,0 +1,22 @@
+{
+  "forms": [
+    {
+      "name": "task_board",
+      "displayName": "$string:form_name",
+      "description": "$string:form_desc",
+      "isDefault": true,
+      "src": "./ets/system/widget/TaskBoardCard.ets",
+      "uiSyntax": "arkts",
+      "window": {
+        "designWidth": 720,
+        "autoDesignWidth": true
+      },
+      "colorMode": "auto",
+      "defaultDimension": "2*4",
+      "supportDimensions": ["2*4"],
+      "updateEnabled": true,
+      "updateDuration": 2,
+      "formConfigAbility": "ability://EntryAbility"
+    }
+  ]
+}

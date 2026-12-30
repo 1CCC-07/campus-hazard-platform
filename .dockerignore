@@ -1,0 +1,15 @@
+# 构建只需应用源码、依赖清单与静态资源，默认拒绝其余文件。
+**
+!backend/
+backend/**
+!backend/requirements.txt
+!backend/app/
+!backend/app/**/
+!backend/app/**/*.py
+!web/
+web/**
+!web/index.html
+!web/*.js
+!web/*.css
+!web/assets/
+!web/assets/campus-map.html

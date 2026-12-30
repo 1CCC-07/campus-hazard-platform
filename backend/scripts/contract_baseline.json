@@ -1,0 +1,86 @@
+{
+  "paths": {
+    "/api/v1/buildings": {
+      "get": []
+    },
+    "/api/v1/dashboard/overview": {
+      "get": [
+        "X-User-Id"
+      ]
+    },
+    "/api/v1/hazards": {
+      "get": [
+        "X-User-Id",
+        "assignee_id",
+        "category",
+        "include_merged",
+        "page",
+        "reporter_id",
+        "severity",
+        "size",
+        "status"
+      ],
+      "post": [
+        "X-User-Id"
+      ]
+    },
+    "/api/v1/hazards/{hazard_id}": {
+      "get": [
+        "hazard_id"
+      ]
+    },
+    "/api/v1/hazards/{hazard_id}/accept": {
+      "post": [
+        "X-User-Id",
+        "hazard_id"
+      ]
+    },
+    "/api/v1/hazards/{hazard_id}/comments": {
+      "post": [
+        "X-User-Id",
+        "hazard_id"
+      ]
+    },
+    "/api/v1/hazards/{hazard_id}/dispatch": {
+      "post": [
+        "X-User-Id",
+        "hazard_id"
+      ]
+    },
+    "/api/v1/hazards/{hazard_id}/review": {
+      "post": [
+        "X-User-Id",
+        "hazard_id"
+      ]
+    },
+    "/api/v1/hazards/{hazard_id}/submit": {
+      "post": [
+        "X-User-Id",
+        "hazard_id"
+      ]
+    },
+    "/api/v1/health": {
+      "get": []
+    },
+    "/api/v1/meta/dictionaries": {
+      "get": []
+    },
+    "/api/v1/notifications": {
+      "get": [
+        "X-User-Id",
+        "user_id"
+      ]
+    },
+    "/api/v1/notifications/{notification_id}/read": {
+      "post": [
+        "X-User-Id",
+        "notification_id"
+      ]
+    },
+    "/api/v1/users": {
+      "get": [
+        "role"
+      ]
+    }
+  }
+}

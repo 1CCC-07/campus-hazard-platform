@@ -1,0 +1,35 @@
+# 校园隐患随手拍 · 后端 + 新版网页版 同源部署（Docker Compose）
+#
+# 按 README 在本机设置演示口令和回环绑定，再执行：
+#   docker compose up -d --build
+#   docker compose logs -f campus-hazard
+#
+# 说明：
+# - 容器内：uvicorn 监听 8000，后端同源托管仓库根 web/ 新版网页版
+# - 数据持久化：主机 ./data 挂载到容器 /data（SQLite campus.db + uploads/）
+# - 首次启动自动灌入种子数据（CAMPUS_AUTO_SEED=1）
+services:
+  campus-hazard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # 不提供默认绑定，必须由本机指定回环地址。
+    ports:
+      - target: 8000
+        published: "8000"
+        host_ip: "${CAMPUS_LOOPBACK:?请设置本机回环地址}"
+    environment:
+      TZ: Asia/Shanghai
+      CAMPUS_DATA_DIR: /data
+      CAMPUS_AUTO_SEED: "1"
+      CAMPUS_DEMO_PASSWORD: "${CAMPUS_DEMO_PASSWORD:?请先设置本机演示口令}"
+      CAMPUS_CONTAINER_HOST: "${CAMPUS_CONTAINER_HOST:?请设置容器内监听地址}"
+      # 会话令牌有效期（小时），默认 7 天
+      CAMPUS_SESSION_TTL_HOURS: "168"
+    volumes:
+      - ./data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

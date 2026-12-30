@@ -1,0 +1,10 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "校园隐患随手拍与处置闭环" },
+    { "name": "ability_desc", "value": "校园隐患随手拍主界面" },
+    { "name": "ability_label", "value": "校园隐患随手拍" },
+    { "name": "form_name", "value": "任务看板" },
+    { "name": "form_desc", "value": "查看待办数量与最近事件，点击直达对应列表" },
+    { "name": "accelerometer_reason", "value": "用于检测冲击与跌落，识别安全隐患" }
+  ]
+}
